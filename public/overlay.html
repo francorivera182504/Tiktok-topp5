@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Top 5 Overlay</title>
+<style>
+  html,body{margin:0;padding:0;background:transparent;font-family:Arial, sans-serif;color:#fff}
+  .wrap{padding:8px; width:420px;}
+  .line{display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:8px;margin-bottom:6px;background:rgba(0,0,0,0.35)}
+  .pos{font-weight:700;width:34px}
+  .user{flex:1;padding-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .coins{min-width:60px;text-align:right}
+</style>
+</head>
+<body>
+  <div class="wrap" id="list"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    function render(top){
+      const el = document.getElementById('list');
+      el.innerHTML = '';
+      if(!top || top.length===0){
+        el.innerHTML = '<div class="line">No hay donaciones aún</div>';
+        return;
+      }
+      top.forEach(item=>{
+        const div = document.createElement('div'); div.className='line';
+        div.innerHTML = `<div class="pos">#${item.position}</div><div class="user">${item.user}</div><div class="coins">${item.coins}</div>`;
+        el.appendChild(div);
+      });
+    }
+    socket.on('top5', data => render(data));
+  </script>
+</body>
+</html>
